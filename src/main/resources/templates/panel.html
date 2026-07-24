@@ -407,34 +407,34 @@
         <div class="profile-header">
             <div class="profile-avatar">🌸</div>
             <h2 th:text="${usuario.nombre}">Administrador</h2>
-            <div class="profile-role" th:text="${usuario.rol}">Empresa</div>
+            <div class="profile-role" th:text="${usuario.rol}" data-i18n="panel.role_empresa">Empresa</div>
         </div>
 
         <div class="info-group">
             <div class="info-item">
-                <strong>ID de Cuenta 🎀</strong>
+                <strong data-i18n="panel.account_id">ID de Cuenta 🎀</strong>
                 <span th:text="${usuario.id}">1</span>
             </div>
             <div class="info-item">
-                <strong>Correo electrónico ✉️</strong>
+                <strong data-i18n="panel.email_label">Correo electrónico ✉️</strong>
                 <span th:text="${usuario.correo}">admin@gmail.com</span>
             </div>
         </div>
 
         <div class="btn-group">
-            <a class="btn btn-primary" th:href="@{/empresas/formulario}">🏢 &nbsp;Registrar empresa 🍡</a>
-            <a class="btn btn-primary" th:href="@{/vacantes/formulario}">✦ &nbsp;Publicar vacante ✨</a>
-            <a class="btn btn-danger" th:href="@{/logout}">✕ &nbsp;Cerrar sesión</a>
+            <a class="btn btn-primary" th:href="@{/empresas/formulario}" data-i18n="panel.btn_reg_company">🏢 &nbsp;Registrar empresa 🍡</a>
+            <a class="btn btn-primary" th:href="@{/vacantes/formulario}" data-i18n="panel.btn_pub_vacancy">✦ &nbsp;Publicar vacante ✨</a>
+            <a class="btn btn-danger" th:href="@{/logout}" data-i18n="panel.btn_logout">✕ &nbsp;Cerrar sesión</a>
         </div>
 
         <div class="console-section" style="margin-top: 30px; text-align: center;">
-            <span class="console-trigger" onclick="toggleConsole()">Ver consola JSON 🧸</span>
+            <span class="console-trigger" onclick="toggleConsole()" data-i18n="panel.view_console">Ver consola JSON 🧸</span>
             <div id="resultado" class="result-box">
                 <span style="color: var(--text-muted); font-style: italic;">Los logs JSON aparecerán aquí</span>
             </div>
             <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
-                <a th:href="@{/empresas/consultarTodos}" style="font-size: 0.75rem; color: var(--text-muted);">JSON: Todas las empresas</a>
-                <a th:href="@{/session/actual}" style="font-size: 0.75rem; color: var(--text-muted);">JSON: Sesión actual</a>
+                <a th:href="@{/empresas/consultarTodos}" style="font-size: 0.75rem; color: var(--text-muted);" data-i18n="panel.json_companies">JSON: Todas las empresas</a>
+                <a th:href="@{/session/actual}" style="font-size: 0.75rem; color: var(--text-muted);" data-i18n="panel.json_session">JSON: Sesión actual</a>
             </div>
         </div>
     </div>
@@ -445,24 +445,24 @@
         <!-- SECCIÓN 1: MIS EMPRESAS -->
         <div class="card">
             <div class="section-header">
-                <h3>Mis Empresas 🏢</h3>
+                <h3 data-i18n="panel.my_companies">Mis Empresas 🏢</h3>
                 <span class="count-badge" id="empresas-count">0</span>
             </div>
 
             <div class="grid-list" id="empresas-list">
-                <div class="empty-state">Cargando empresas...</div>
+                <div class="empty-state" data-i18n="panel.loading_companies">Cargando empresas...</div>
             </div>
         </div>
 
         <!-- SECCIÓN 2: MIS VACANTES (CRUD) -->
         <div class="card">
             <div class="section-header">
-                <h3>Mis Vacantes publicadas ✨</h3>
+                <h3 data-i18n="panel.my_vacancies">Mis Vacantes publicadas ✨</h3>
                 <span class="count-badge" id="vacantes-count">0</span>
             </div>
 
             <div class="grid-list" id="vacantes-list">
-                <div class="empty-state">Cargando vacantes...</div>
+                <div class="empty-state" data-i18n="panel.loading_vacancies">Cargando vacantes...</div>
             </div>
         </div>
 
@@ -473,6 +473,7 @@
 <!-- Mensaje flotante de notificación (Toast) -->
 <div id="toast" class="toast">Operación realizada con éxito</div>
 
+<script src="/js/i18n.js"></script>
 <script>
     // Toggle para mostrar/ocultar la consola de desarrollo
     function toggleConsole() {
@@ -505,6 +506,14 @@
         consoleEl.innerHTML = `// ${title}\n` + JSON.stringify(data, null, 2);
     }
 
+    // Traducir dinámicamente un texto por clave
+    function t(key, defaultVal) {
+        if (typeof translations !== 'undefined' && typeof currentLang !== 'undefined') {
+            return translations[currentLang][key] || defaultVal;
+        }
+        return defaultVal;
+    }
+
     // CARGAR LAS EMPRESAS DEL USUARIO
     async function cargarEmpresas() {
         const listContainer = document.getElementById('empresas-list');
@@ -518,7 +527,7 @@
             countBadge.innerText = data.length;
 
             if (data.length === 0) {
-                listContainer.innerHTML = `<div class="empty-state">No tienes empresas registradas. Comienza registrando una. 🍡</div>`;
+                listContainer.innerHTML = `<div class="empty-state">${t('panel.no_companies', 'No tienes empresas registradas. Comienza registrando una. 🍡')}</div>`;
                 return;
             }
 
@@ -534,7 +543,7 @@
                         </div>
                     </div>
                     <div class="item-actions">
-                        <button class="action-btn" onclick="editarEmpresa(${emp.id})">Editar ✏️</button>
+                        <button class="action-btn" onclick="editarEmpresa(${emp.id})">${t('panel.btn_edit', 'Editar ✏️')}</button>
                     </div>
                 </div>
             `).join('');
@@ -557,28 +566,32 @@
             countBadge.innerText = data.length;
 
             if (data.length === 0) {
-                listContainer.innerHTML = `<div class="empty-state">No has publicado vacantes. ¡Publica tu primera oferta! 🌸</div>`;
+                listContainer.innerHTML = `<div class="empty-state">${t('panel.no_vacancies', 'No has publicado vacantes. ¡Publica tu primera oferta! 🌸')}</div>`;
                 return;
             }
 
-            listContainer.innerHTML = data.map(vac => `
-                <div class="item-card" id="vacante-${vac.id}">
-                    <div class="item-info">
-                        <span class="item-title">${vac.titulo}</span>
-                        <span class="item-subtitle">🏢 ${vac.nombreEmpresa}</span>
-                        <div class="item-meta">
-                            <span>📍 ${vac.ubicacion}</span>
-                            <span>💰 ${vac.salario}</span>
-                            <span>💼 ${vac.tipoContrato}</span>
-                            <span class="badge-status badge-${vac.estado}">${vac.estado}</span>
+            listContainer.innerHTML = data.map(vac => {
+                const badgeClass = vac.estado === 'abierta' ? 'badge-abierta' : 'badge-cerrada';
+                const estadoTr = vac.estado === 'abierta' ? t('panel.badge_open', 'abierta') : t('panel.badge_closed', 'cerrada');
+                return `
+                    <div class="item-card" id="vacante-${vac.id}">
+                        <div class="item-info">
+                            <span class="item-title">${vac.titulo}</span>
+                            <span class="item-subtitle">🏢 ${vac.nombreEmpresa}</span>
+                            <div class="item-meta">
+                                <span>📍 ${vac.ubicacion}</span>
+                                <span>💰 ${vac.salario}</span>
+                                <span>💼 ${vac.tipoContrato}</span>
+                                <span class="badge-status ${badgeClass}">${estadoTr}</span>
+                            </div>
+                        </div>
+                        <div class="item-actions">
+                            <button class="action-btn" onclick="editarVacante(${vac.id})">${t('panel.btn_edit', '✏️ Editar')}</button>
+                            <button class="action-btn btn-delete-action" onclick="eliminarVacante(${vac.id})">${t('panel.btn_delete', '🗑️ Eliminar')}</button>
                         </div>
                     </div>
-                    <div class="item-actions">
-                        <button class="action-btn" onclick="editarVacante(${vac.id})">✏️ Editar</button>
-                        <button class="action-btn btn-delete-action" onclick="eliminarVacante(${vac.id})">🗑️ Eliminar</button>
-                    </div>
-                </div>
-            `).join('');
+                `;
+            }).join('');
 
         } catch (error) {
             listContainer.innerHTML = `<div class="empty-state" style="color: #b91c1c;">❌ ${error.message}</div>`;
@@ -597,7 +610,7 @@
 
     // ELIMINAR VACANTE (AJAX DELETE)
     async function eliminarVacante(id) {
-        if (!confirm("¿Estás seguro de que deseas eliminar esta vacante? 🧸")) return;
+        if (!confirm(t('panel.confirm_delete', '¿Estás seguro de que deseas eliminar esta vacante? 🧸'))) return;
         try {
             const response = await fetch(`/vacantes/eliminar/${id}`, {
                 method: 'DELETE'
@@ -606,7 +619,7 @@
                 const errorMsg = await response.text();
                 throw new Error(errorMsg || "Error al eliminar");
             }
-            showToast("Vacante eliminada ✨");
+            showToast(t('panel.toast_delete_success', "Vacante eliminada ✨"));
             
             // Animación de salida y actualización de listas
             const card = document.getElementById(`vacante-${id}`);
@@ -623,6 +636,12 @@
             showToast(error.message, true);
         }
     }
+
+    // Recargar listas dinámicas cuando el idioma cambie
+    document.addEventListener('languageChanged', () => {
+        cargarEmpresas();
+        cargarVacantes();
+    });
 
     // Inicializar cargas de datos al abrir el panel
     window.onload = function() {

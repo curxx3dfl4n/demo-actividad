@@ -273,8 +273,8 @@
 
     <div class="card-header">
         <span class="icon">✨</span>
-        <h1 th:text="${param.id != null} ? 'Editar Vacante 🌸' : 'Publicar Vacante 🌸'">Publicar Vacante 🌸</h1>
-        <p class="subtitle">¡Completa los detalles de tu linda oferta de empleo! 🍡</p>
+        <h1 th:attr="data-i18n=${param.id != null} ? 'vacante.title_edit' : 'vacante.title_new'" th:text="${param.id != null} ? 'Editar Vacante 🌸' : 'Publicar Vacante 🌸'">Publicar Vacante 🌸</h1>
+        <p class="subtitle" data-i18n="vacante.subtitle">¡Completa los detalles de tu linda oferta de empleo! 🍡</p>
     </div>
 
     <!-- Mensajes de resultado -->
@@ -286,9 +286,9 @@
         <input type="hidden" id="vacante-id" name="id" th:value="${param.id}">
 
         <!-- Selector de Empresa -->
-        <label for="empresaId">Empresa emisora 🏢</label>
+        <label for="empresaId" data-i18n="vacante.company_label">Empresa emisora 🏢</label>
         <select id="empresaId" name="empresaId" required>
-            <option value="">Selecciona la empresa correspondiente</option>
+            <option value="" data-i18n="vacante.company_placeholder">Selecciona la empresa correspondiente</option>
             <option th:each="emp : ${empresas}"
                     th:value="${emp.id}"
                     th:text="${emp.nombreEmpresa}"
@@ -296,44 +296,44 @@
         </select>
 
         <!-- Título -->
-        <label for="titulo">Título de la oferta 🍡</label>
-        <input type="text" id="titulo" name="titulo" th:value="${vacante != null ? vacante.titulo : ''}" placeholder="Ej. Senior Frontend Developer (React)" required>
+        <label for="titulo" data-i18n="vacante.title_label">Título de la oferta 🍡</label>
+        <input type="text" id="titulo" name="titulo" th:value="${vacante != null ? vacante.titulo : ''}" data-i18n-placeholder="vacante.title_placeholder" placeholder="Ej. Senior Frontend Developer (React)" required>
 
         <!-- Ubicación -->
-        <label for="ubicacion">Ubicación 📍</label>
-        <input type="text" id="ubicacion" name="ubicacion" th:value="${vacante != null ? vacante.ubicacion : ''}" placeholder="Ej. Medellín, Colombia o Remoto" required>
+        <label for="ubicacion" data-i18n="vacante.location_label">Ubicación 📍</label>
+        <input type="text" id="ubicacion" name="ubicacion" th:value="${vacante != null ? vacante.ubicacion : ''}" data-i18n-placeholder="vacante.location_placeholder" placeholder="Ej. Medellín, Colombia o Remoto" required>
 
         <!-- Rango Salarial -->
-        <label for="salario">Salario / Rango Salarial 💰</label>
-        <input type="text" id="salario" name="salario" th:value="${vacante != null ? vacante.salario : ''}" placeholder="Ej. $4,000 - $5,500 USD / Mes" required>
+        <label for="salario" data-i18n="vacante.salary_label">Salario / Rango Salarial 💰</label>
+        <input type="text" id="salario" name="salario" th:value="${vacante != null ? vacante.salario : ''}" data-i18n-placeholder="vacante.salary_placeholder" placeholder="Ej. $4,000 - $5,500 USD / Mes" required>
 
         <!-- Tipo de Contrato -->
-        <label for="tipoContrato">Tipo de contrato 💼</label>
+        <label for="tipoContrato" data-i18n="vacante.contract_label">Tipo de contrato 💼</label>
         <select id="tipoContrato" name="tipoContrato" required>
-            <option value="">Selecciona una opción</option>
-            <option value="remoto" th:selected="${vacante != null && vacante.tipoContrato == 'remoto'}">Remoto 100%</option>
-            <option value="presencial" th:selected="${vacante != null && vacante.tipoContrato == 'presencial'}">Presencial</option>
-            <option value="hibrido" th:selected="${vacante != null && vacante.tipoContrato == 'hibrido'}">Híbrido</option>
+            <option value="" data-i18n="vacante.contract_placeholder">Selecciona una opción</option>
+            <option value="remoto" th:selected="${vacante != null && vacante.tipoContrato == 'remoto'}" data-i18n="vacante.contract_remoto">Remoto 100%</option>
+            <option value="presencial" th:selected="${vacante != null && vacante.tipoContrato == 'presencial'}" data-i18n="vacante.contract_presencial">Presencial</option>
+            <option value="hibrido" th:selected="${vacante != null && vacante.tipoContrato == 'hibrido'}" data-i18n="vacante.contract_hibrido">Híbrido</option>
         </select>
 
         <!-- Estado -->
-        <label for="estado">Estado de la oferta 🎀</label>
+        <label for="estado" data-i18n="vacante.status_label">Estado de la oferta 🎀</label>
         <select id="estado" name="estado" required>
-            <option value="abierta" th:selected="${vacante == null || vacante.estado == 'abierta'}">Abierta (Visible)</option>
-            <option value="cerrada" th:selected="${vacante != null && vacante.estado == 'cerrada'}">Cerrada (Oculta)</option>
+            <option value="abierta" th:selected="${vacante == null || vacante.estado == 'abierta'}" data-i18n="vacante.status_open">Abierta (Visible)</option>
+            <option value="cerrada" th:selected="${vacante != null && vacante.estado == 'cerrada'}" data-i18n="vacante.status_closed">Cerrada (Oculta)</option>
         </select>
 
         <!-- Descripción -->
-        <label for="descripcion">Descripción de la vacante 📝</label>
-        <textarea id="descripcion" name="descripcion" placeholder="Detalla los requisitos de la vacante, perfil, tecnologías, beneficios, etc." required th:text="${vacante != null ? vacante.descripcion : ''}"></textarea>
+        <label for="descripcion" data-i18n="vacante.desc_label">Descripción de la vacante 📝</label>
+        <textarea id="descripcion" name="descripcion" data-i18n-placeholder="vacante.desc_placeholder" placeholder="Detalla los requisitos de la vacante, perfil, tecnologías, beneficios, etc." required th:text="${vacante != null ? vacante.descripcion : ''}"></textarea>
 
         <!-- Botones -->
         <div class="btn-group">
             <button id="btn-guardar" type="submit" class="btn btn-primary">
-                <span class="btn-text">✦ Publicar vacante ✨</span>
+                <span class="btn-text" th:attr="data-i18n=${param.id != null} ? 'vacante.btn_submit_edit' : 'vacante.btn_submit_new'">✦ Publicar vacante ✨</span>
                 <span class="spinner"></span>
             </button>
-            <a class="btn btn-secondary" th:href="@{/panel}">
+            <a class="btn btn-secondary" th:href="@{/panel}" data-i18n="vacante.btn_back">
                 ← Volver al panel 🍭
             </a>
         </div>
@@ -342,13 +342,11 @@
 
 </div>
 
+<script src="/js/i18n.js"></script>
 <script>
     // Cargar dinámicamente si estamos editando
     const vacanteId = document.getElementById('vacante-id').value;
     if (vacanteId && vacanteId > 0) {
-        document.querySelector('h1').innerText = 'Editar Vacante 🌸';
-        document.querySelector('.btn-text').innerHTML = '✦ Actualizar vacante ✨';
-        
         // Cargar los datos mediante API JSON para rellenar
         fetch(`/vacantes/consultar/${vacanteId}`)
             .then(res => res.json())
