@@ -13,14 +13,14 @@
 
         /* ── Variables ── */
         :root {
-            --gold-light:  #f5d78e;
-            --gold-mid:    #c9a84c;
-            --gold-deep:   #9b6f1e;
-            --dark-bg:     #0d0d12;
-            --card-bg:     rgba(18, 18, 28, 0.88);
-            --text-main:   #f0e6cc;
-            --text-muted:  #a89b7e;
-            --border-gold: rgba(197, 160, 70, 0.28);
+            --purple-light:  #c084fc;
+            --purple-mid:    #8b5cf6;
+            --purple-deep:   #6d28d9;
+            --dark-bg:       #0a0a0f;
+            --card-bg:       rgba(15, 15, 25, 0.88);
+            --text-main:     #f3e8ff;
+            --text-muted:    #a78bfa;
+            --border-purple: rgba(139, 92, 246, 0.25);
         }
 
         /* ── Fondo VIP ── */
@@ -29,8 +29,8 @@
             font-family: 'Outfit', sans-serif;
             background: var(--dark-bg);
             background-image:
-                radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(155, 111, 30, 0.15) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 50% at 80% 90%,  rgba(197, 160, 70, 0.12) 0%, transparent 55%);
+                radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(139, 92, 246, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 90%,  rgba(192, 132, 252, 0.12) 0%, transparent 55%);
             display: flex;
             justify-content: center;
             align-items: flex-start;
@@ -60,12 +60,12 @@
             background: var(--card-bg);
             backdrop-filter: blur(20px) saturate(1.4);
             -webkit-backdrop-filter: blur(20px) saturate(1.4);
-            border: 1px solid var(--border-gold);
+            border: 1px solid var(--border-purple);
             border-radius: 24px;
             padding: 32px 28px;
             box-shadow:
                 0 8px 32px rgba(0,0,0,0.5),
-                0 0 40px rgba(197,160,70,0.04);
+                0 0 40px rgba(139,92,246,0.04);
             position: relative;
         }
 
@@ -75,8 +75,8 @@
             top: 0; left: 10%; right: 10%;
             height: 2px;
             background: linear-gradient(90deg,
-                transparent 0%, var(--gold-mid) 30%,
-                var(--gold-light) 50%, var(--gold-mid) 70%, transparent 100%);
+                transparent 0%, var(--purple-mid) 30%,
+                var(--purple-light) 50%, var(--purple-mid) 70%, transparent 100%);
             border-radius: 2px 2px 0 0;
         }
 
@@ -88,19 +88,19 @@
         .profile-avatar {
             width: 72px; height: 72px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-deep));
+            background: linear-gradient(135deg, var(--purple-light), var(--purple-deep));
             display: inline-flex;
             align-items: center;
             justify-content: center;
             font-size: 32px;
             margin-bottom: 12px;
-            border: 2px solid var(--gold-mid);
-            box-shadow: 0 0 20px rgba(197,160,70,0.25);
+            border: 2px solid var(--purple-mid);
+            box-shadow: 0 0 20px rgba(139,92,246,0.25);
         }
         h2 {
             font-size: 1.4rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--gold-light), var(--gold-mid));
+            background: linear-gradient(135deg, var(--purple-light), var(--purple-mid));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -114,7 +114,7 @@
 
         .info-group {
             margin-top: 24px;
-            border-top: 1px solid rgba(197,160,70,0.15);
+            border-top: 1px solid rgba(139,92,246,0.15);
             padding-top: 18px;
         }
         .info-item {
@@ -124,7 +124,7 @@
             display: block;
             font-size: 0.70rem;
             text-transform: uppercase;
-            color: var(--gold-mid);
+            color: var(--purple-light);
             letter-spacing: 0.5px;
             margin-bottom: 2px;
         }
@@ -158,23 +158,23 @@
             transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
         }
         .btn-primary {
-            background: linear-gradient(135deg, #b8852a 0%, #e0b84a 40%, #c9a84c 70%, #9b6f1e 100%);
-            color: #1a1000;
-            box-shadow: 0 4px 14px rgba(197,160,70,0.3);
+            background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 40%, #c084fc 70%, #5b21b6 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(139,92,246,0.3);
         }
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(197,160,70,0.45);
+            box-shadow: 0 6px 20px rgba(139,92,246,0.45);
             filter: brightness(1.05);
         }
         .btn-secondary {
             background: transparent;
-            color: var(--gold-light);
-            border: 1px solid rgba(197,160,70,0.4);
+            color: var(--purple-light);
+            border: 1px solid rgba(139,92,246,0.4);
         }
         .btn-secondary:hover {
-            background: rgba(197,160,70,0.08);
-            border-color: var(--gold-mid);
+            background: rgba(139,92,246,0.08);
+            border-color: var(--purple-mid);
             transform: translateY(-2px);
         }
         .btn-danger {
@@ -199,18 +199,18 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 18px;
-            border-bottom: 1px solid rgba(197,160,70,0.15);
+            border-bottom: 1px solid rgba(139,92,246,0.15);
             padding-bottom: 10px;
         }
         .section-header h3 {
             font-size: 1.3rem;
             font-weight: 600;
-            color: var(--gold-light);
+            color: var(--purple-light);
         }
         .section-header .count-badge {
-            background: rgba(197,160,70,0.15);
-            color: var(--gold-light);
-            border: 1px solid rgba(197,160,70,0.3);
+            background: rgba(139,92,246,0.15);
+            color: var(--purple-light);
+            border: 1px solid rgba(139,92,246,0.3);
             font-size: 0.78rem;
             padding: 2px 10px;
             border-radius: 12px;
@@ -228,7 +228,7 @@
             text-align: center;
             padding: 40px 20px;
             background: rgba(255,255,255,0.02);
-            border: 1px dashed rgba(197,160,70,0.15);
+            border: 1px dashed rgba(139,92,246,0.15);
             border-radius: 18px;
             color: var(--text-muted);
             font-style: italic;
@@ -237,7 +237,7 @@
         /* Tarjeta de Empresa / Vacante */
         .item-card {
             background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(197, 160, 70, 0.15);
+            border: 1px solid rgba(139, 92, 246, 0.15);
             border-radius: 18px;
             padding: 20px;
             display: flex;
@@ -247,8 +247,8 @@
             transition: all 0.25s ease;
         }
         .item-card:hover {
-            border-color: rgba(197, 160, 70, 0.4);
-            background: rgba(197, 160, 70, 0.03);
+            border-color: rgba(139, 92, 246, 0.4);
+            background: rgba(139, 92, 246, 0.03);
             transform: translateX(4px);
         }
 
@@ -264,7 +264,7 @@
         }
         .item-subtitle {
             font-size: 0.88rem;
-            color: var(--gold-light);
+            color: var(--purple-light);
             font-weight: 500;
         }
         .item-meta {
@@ -306,8 +306,8 @@
         }
         .action-btn {
             background: transparent;
-            border: 1px solid rgba(197,160,70,0.3);
-            color: var(--gold-light);
+            border: 1px solid rgba(139,92,246,0.3);
+            color: var(--purple-light);
             border-radius: 10px;
             padding: 8px 12px;
             cursor: pointer;
@@ -319,8 +319,8 @@
             gap: 4px;
         }
         .action-btn:hover {
-            background: rgba(197,160,70,0.15);
-            border-color: var(--gold-mid);
+            background: rgba(139,92,246,0.15);
+            border-color: var(--purple-mid);
             color: #fff;
         }
         .action-btn.btn-delete-action {
@@ -345,18 +345,18 @@
             display: inline-block;
         }
         .console-trigger:hover {
-            color: var(--gold-light);
-            border-bottom-color: var(--gold-light);
+            color: var(--purple-light);
+            border-bottom-color: var(--purple-light);
         }
         .result-box {
             background: rgba(0,0,0,0.4);
-            border: 1px solid rgba(197,160,70,0.15);
+            border: 1px solid rgba(139,92,246,0.15);
             border-radius: 14px;
             padding: 16px;
             margin-top: 10px;
             max-height: 200px;
             overflow: auto;
-            color: #f0e6cc;
+            color: #f3e8ff;
             font-family: 'Courier New', monospace;
             font-size: 13px;
             white-space: pre-wrap;
@@ -371,13 +371,13 @@
             position: fixed;
             bottom: 24px;
             right: 24px;
-            background: rgba(18,18,28,0.95);
-            border: 1px solid var(--gold-mid);
+            background: rgba(15,15,25,0.95);
+            border: 1px solid var(--purple-mid);
             padding: 12px 24px;
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0,0,0,0.5);
             z-index: 100;
-            color: var(--gold-light);
+            color: var(--purple-light);
             font-weight: 600;
             font-size: 0.9rem;
             transform: translateY(100px);
@@ -422,7 +422,7 @@
         <div class="console-section" style="margin-top: 30px; text-align: center;">
             <span class="console-trigger" onclick="toggleConsole()">Ver consola JSON (Desarrollo)</span>
             <div id="resultado" class="result-box">
-                <span style="color: #a89b7e; font-style: italic;">Los logs JSON aparecerán aquí</span>
+                <span style="color: #a78bfa; font-style: italic;">Los logs JSON aparecerán aquí</span>
             </div>
             <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
                 <a th:href="@{/empresas/consultarTodos}" style="font-size: 0.75rem; color: var(--text-muted);">JSON: Todas las empresas</a>
@@ -480,8 +480,8 @@
             toast.style.borderColor = '#c83c3c';
             toast.style.color = '#f4a6a6';
         } else {
-            toast.style.borderColor = '#c9a84c';
-            toast.style.color = '#f5d78e';
+            toast.style.borderColor = '#8b5cf6';
+            toast.style.color = '#c084fc';
         }
         toast.classList.add('show');
         setTimeout(() => {
@@ -577,8 +577,6 @@
 
     // REDIRECCIÓN A EDICIÓN DE EMPRESA
     function editarEmpresa(id) {
-        // En tu proyecto la edición se hace mediante formulario normal, redirigimos
-        // Aunque puedes agregar parámetros si tu controlador de empresas lo admite
         window.location.href = `/empresas/formulario?id=${id}`;
     }
 
@@ -598,7 +596,7 @@
                 const errorMsg = await response.text();
                 throw new Error(errorMsg || "Error al eliminar");
             }
-            showToast("Vacante eliminada correctamente");
+            showToast("Vacante de empleo eliminada");
             
             // Animación de salida y actualización de listas
             const card = document.getElementById(`vacante-${id}`);
@@ -607,7 +605,7 @@
                 card.style.opacity = "0";
                 setTimeout(() => {
                     cargarVacantes();
-                }, 3000);
+                }, 300);
             } else {
                 cargarVacantes();
             }
