@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrar Empresa – WorkInX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── Reset ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* ── Variables doradas ── */
+        :root {
+            --gold-light:  #f5d78e;
+            --gold-mid:    #c9a84c;
+            --gold-deep:   #9b6f1e;
+            --dark-bg:     #0d0d12;
+            --card-bg:     rgba(18, 18, 28, 0.88);
+            --text-main:   #f0e6cc;
+            --text-muted:  #a89b7e;
+            --border-gold: rgba(197, 160, 70, 0.28);
+        }
+
+        /* ── Fondo VIP ── */
+        body {
+            min-height: 100vh;
+            font-family: 'Outfit', sans-serif;
+            background: var(--dark-bg);
+            background-image:
+                radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(155, 111, 30, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 90%,  rgba(197, 160, 70, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse 40% 40% at 50% 50%,  rgba(90, 60, 10, 0.10) 0%, transparent 70%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 24px 60px;
+        }
+
+        /* ── Orbes animados ── */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            width: 400px; height: 400px;
+            top: -80px; right: -80px;
+            background: radial-gradient(circle, rgba(197,160,70,0.22) 0%, transparent 70%);
+            animation: floatOrb 11s ease-in-out infinite alternate;
+        }
+        body::after {
+            width: 300px; height: 300px;
+            bottom: -60px; left: -60px;
+            background: radial-gradient(circle, rgba(155,111,30,0.20) 0%, transparent 70%);
+            animation: floatOrb 14s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes floatOrb {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(25px, 18px) scale(1.08); }
+        }
+
+        /* ── Tarjeta glassmorphism ── */
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 28px;
+            padding: 42px 38px 40px;
+            box-shadow:
+                0 0 0 1px rgba(197,160,70,0.10),
+                0 8px 40px rgba(0,0,0,0.60),
+                0 0 80px rgba(197,160,70,0.08);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 10%; right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent 0%, var(--gold-mid) 30%,
+                var(--gold-light) 50%, var(--gold-mid) 70%, transparent 100%);
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* ── Encabezado ── */
+        .card-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .icon {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 12px rgba(197,160,70,0.7));
+            animation: pulseGold 3s ease-in-out infinite;
+        }
+        @keyframes pulseGold {
+            0%,100% { filter: drop-shadow(0 0 8px rgba(197,160,70,0.6)); }
+            50%      { filter: drop-shadow(0 0 22px rgba(245,215,142,0.9)); }
+        }
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-mid) 50%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* ── Alertas ── */
+        .alert {
+            margin: 0 0 20px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        .alert-error   { background: rgba(180,40,40,0.18); color: #f4a6a6; border: 1px solid rgba(200,60,60,0.30); }
+        .alert-success { background: rgba(40,160,80,0.16); color: #90e6a8; border: 1px solid rgba(50,180,90,0.30); }
+
+        /* ── Labels ── */
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 7px;
+            font-size: 0.80rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--gold-mid);
+        }
+        label .optional {
+            color: var(--text-muted);
+            font-weight: 400;
+            text-transform: none;
+            letter-spacing: 0;
+            font-size: 0.75rem;
+        }
+
+        /* ── Inputs y selects ── */
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        input[type="url"],
+        select {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(197,160,70,0.22);
+            border-radius: 14px;
+            outline: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            color: var(--text-main);
+            transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 12px;
+        }
+        input::placeholder { color: rgba(168,155,126,0.5); }
+        input:focus, select:focus {
+            background-color: rgba(197,160,70,0.06);
+            border-color: var(--gold-mid);
+            box-shadow: 0 0 0 4px rgba(197,160,70,0.14), 0 0 20px rgba(197,160,70,0.10);
+        }
+        select option {
+            background: #1a1a24;
+            color: var(--text-main);
+        }
+
+        /* ── Checkbox ── */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 22px;
+            flex-wrap: wrap;
+        }
+        .checkbox-group input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--gold-mid);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+        .checkbox-group label {
+            margin: 0;
+            font-size: 0.85rem;
+            text-transform: none;
+            letter-spacing: 0;
+            font-weight: 400;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
+        .checkbox-group label a {
+            color: var(--gold-light);
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(197,160,70,0.4);
+        }
+        .checkbox-group label a:hover {
+            border-bottom-color: var(--gold-mid);
+        }
+
+        /* ── Botones ── */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition:
+                transform  0.22s cubic-bezier(.34,1.56,.64,1),
+                box-shadow 0.22s ease,
+                filter     0.22s ease;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.45s ease;
+        }
+        .btn:hover::after { transform: translateX(100%); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #b8852a 0%, #e0b84a 40%, #c9a84c 70%, #9b6f1e 100%);
+            color: #1a1000;
+            box-shadow: 0 4px 18px rgba(197,160,70,0.40), inset 0 1px 0 rgba(255,255,255,0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 8px 30px rgba(197,160,70,0.55), 0 0 50px rgba(197,160,70,0.20), inset 0 1px 0 rgba(255,255,255,0.30);
+            filter: brightness(1.08);
+        }
+        .btn-primary:active { transform: translateY(0) scale(0.98); }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold-light);
+            border: 1px solid rgba(197,160,70,0.45);
+        }
+        .btn-secondary:hover {
+            background: rgba(197,160,70,0.10);
+            border-color: var(--gold-mid);
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 6px 24px rgba(197,160,70,0.22);
+        }
+        .btn-secondary:active { transform: translateY(0) scale(0.98); }
+
+        /* ── Spinner ── */
+        .btn-primary .spinner { display: none; }
+        .btn-primary.loading .btn-text { display: none; }
+        .btn-primary.loading .spinner {
+            display: inline-block;
+            width: 18px; height: 18px;
+            border: 3px solid rgba(26,16,0,0.3);
+            border-top-color: #1a1000;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Divisor ── */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 18px;
+            color: rgba(168,155,126,0.4);
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(197,160,70,0.25), transparent);
+        }
+
+        /* ── Enlace "Volver al panel" ── */
+        .back-link {
+            display: inline-block;
+            margin-top: 18px;
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+            border-bottom: 1px solid transparent;
+        }
+        .back-link:hover {
+            color: var(--gold-mid);
+            border-bottom-color: var(--gold-mid);
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 480px) {
+            .card { padding: 30px 20px; }
+            h1 { font-size: 1.5rem; }
+            .btn { font-size: 14px; padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="card-header">
+        <span class="icon">🏢</span>
+        <h1>Registrar Empresa</h1>
+        <p class="subtitle">Completa los datos de tu empresa para comenzar a publicar entrevistas</p>
+    </div>
+
+    <!-- Mensajes de resultado -->
+    <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <form id="empresa-form" th:action="@{/empresas/guardar}" method="post">
+
+        <!-- Nombre de la empresa -->
+        <label for="nombreEmpresa">Nombre de la empresa</label>
+        <input type="text" id="nombreEmpresa" name="nombreEmpresa" th:value="${nombreEmpresa}" placeholder="Ej. Tech Solutions S.A.S." required>
+
+        <!-- Dirección -->
+        <label for="direccion">Dirección</label>
+        <input type="text" id="direccion" name="direccion" th:value="${direccion}" placeholder="Calle 123 # 45-67" required>
+
+        <!-- Teléfono -->
+        <label for="telefonoContacto">Teléfono de contacto</label>
+        <input type="tel" id="telefonoContacto" name="telefonoContacto" th:value="${telefonoContacto}" placeholder="+57 300 123 4567" required>
+
+        <!-- Industria -->
+        <label for="industria">Industria</label>
+        <input type="text" id="industria" name="industria" th:value="${industria}" placeholder="Ej. Tecnología, Salud, Educación" required>
+
+        <!-- Sitio web (opcional) -->
+        <label for="sitioWeb">Sitio web <span class="optional">(opcional)</span></label>
+        <input type="url" id="sitioWeb" name="sitioWeb" th:value="${sitioWeb}" placeholder="https://www.miempresa.com">
+
+        <!-- Rango de empleados -->
+        <label for="rangoEmpleados">Rango de empleados</label>
+        <select id="rangoEmpleados" name="rangoEmpleados" required>
+            <option value="">Selecciona una opción</option>
+            <option value="1-10" th:selected="${rangoEmpleados == '1-10'}">1-10</option>
+            <option value="11-50" th:selected="${rangoEmpleados == '11-50'}">11-50</option>
+            <option value="51-200" th:selected="${rangoEmpleados == '51-200'}">51-200</option>
+            <option value="201-500" th:selected="${rangoEmpleados == '201-500'}">201-500</option>
+            <option value="500+" th:selected="${rangoEmpleados == '500+'}">500+</option>
+        </select>
+
+        <!-- Clasificación -->
+        <label for="clasificacionEmpresa">Clasificación</label>
+        <select id="clasificacionEmpresa" name="clasificacionEmpresa" required>
+            <option value="">Selecciona una opción</option>
+            <option value="microempresa" th:selected="${clasificacionEmpresa == 'microempresa'}">Microempresa</option>
+            <option value="pequena_empresa" th:selected="${clasificacionEmpresa == 'pequena_empresa'}">Pequeña empresa</option>
+            <option value="mediana_empresa" th:selected="${clasificacionEmpresa == 'mediana_empresa'}">Mediana empresa</option>
+            <option value="gran_empresa" th:selected="${clasificacionEmpresa == 'gran_empresa'}">Gran empresa</option>
+            <option value="macroempresa" th:selected="${clasificacionEmpresa == 'macroempresa'}">Macroempresa</option>
+        </select>
+
+        <!-- Tipo de entidad -->
+        <label for="tipoEntidad">Tipo de entidad</label>
+        <select id="tipoEntidad" name="tipoEntidad" required>
+            <option value="">Selecciona una opción</option>
+            <option value="publica" th:selected="${tipoEntidad == 'publica'}">Pública</option>
+            <option value="privada" th:selected="${tipoEntidad == 'privada'}">Privada</option>
+        </select>
+
+        <!-- Aceptación de términos -->
+        <div class="checkbox-group">
+            <input type="checkbox" id="aceptaTerminos" name="aceptaTerminos" th:checked="${aceptaTerminos}" value="true">
+            <label for="aceptaTerminos">
+                Acepto los <a href="#" th:href="@{/terminos}">términos y condiciones</a> y la
+                <a href="#" th:href="@{/privacidad}">política de privacidad</a>
+            </label>
+        </div>
+
+        <!-- Botones -->
+        <div class="btn-group">
+            <button id="btn-guardar" type="submit" class="btn btn-primary">
+                <span class="btn-text">✦ &nbsp;Registrar empresa</span>
+                <span class="spinner"></span>
+            </button>
+            <a class="btn btn-secondary" th:href="@{/panel}">
+                ← &nbsp;Volver al panel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    // Spinner al enviar el formulario
+    document.getElementById('empresa-form').addEventListener('submit', function() {
+        document.getElementById('btn-guardar').classList.add('loading');
+    });
+</script>
+
+</body>
+</html>

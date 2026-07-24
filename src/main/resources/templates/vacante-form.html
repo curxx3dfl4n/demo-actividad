@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publicar Vacante – WorkInX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ── Reset ── */
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        /* ── Variables doradas ── */
+        :root {
+            --gold-light:  #f5d78e;
+            --gold-mid:    #c9a84c;
+            --gold-deep:   #9b6f1e;
+            --dark-bg:     #0d0d12;
+            --card-bg:     rgba(18, 18, 28, 0.88);
+            --text-main:   #f0e6cc;
+            --text-muted:  #a89b7e;
+            --border-gold: rgba(197, 160, 70, 0.28);
+        }
+
+        /* ── Fondo VIP ── */
+        body {
+            min-height: 100vh;
+            font-family: 'Outfit', sans-serif;
+            background: var(--dark-bg);
+            background-image:
+                radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(155, 111, 30, 0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 90%,  rgba(197, 160, 70, 0.14) 0%, transparent 55%),
+                radial-gradient(ellipse 40% 40% at 50% 50%,  rgba(90, 60, 10, 0.10) 0%, transparent 70%);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 40px 24px 60px;
+        }
+
+        /* ── Orbes animados ── */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(80px);
+            pointer-events: none;
+            z-index: 0;
+        }
+        body::before {
+            width: 400px; height: 400px;
+            top: -80px; right: -80px;
+            background: radial-gradient(circle, rgba(197,160,70,0.22) 0%, transparent 70%);
+            animation: floatOrb 11s ease-in-out infinite alternate;
+        }
+        body::after {
+            width: 300px; height: 300px;
+            bottom: -60px; left: -60px;
+            background: radial-gradient(circle, rgba(155,111,30,0.20) 0%, transparent 70%);
+            animation: floatOrb 14s ease-in-out infinite alternate-reverse;
+        }
+        @keyframes floatOrb {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(25px, 18px) scale(1.08); }
+        }
+
+        /* ── Tarjeta glassmorphism ── */
+        .card {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 560px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px) saturate(1.4);
+            -webkit-backdrop-filter: blur(20px) saturate(1.4);
+            border: 1px solid var(--border-gold);
+            border-radius: 28px;
+            padding: 42px 38px 40px;
+            box-shadow:
+                0 0 0 1px rgba(197,160,70,0.10),
+                0 8px 40px rgba(0,0,0,0.60),
+                0 0 80px rgba(197,160,70,0.08);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 10%; right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg,
+                transparent 0%, var(--gold-mid) 30%,
+                var(--gold-light) 50%, var(--gold-mid) 70%, transparent 100%);
+            border-radius: 2px 2px 0 0;
+        }
+
+        /* ── Encabezado ── */
+        .card-header {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+        .icon {
+            font-size: 36px;
+            display: block;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 12px rgba(197,160,70,0.7));
+            animation: pulseGold 3s ease-in-out infinite;
+        }
+        @keyframes pulseGold {
+            0%,100% { filter: drop-shadow(0 0 8px rgba(197,160,70,0.6)); }
+            50%      { filter: drop-shadow(0 0 22px rgba(245,215,142,0.9)); }
+        }
+        h1 {
+            font-size: 1.85rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold-mid) 50%, var(--gold-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .subtitle {
+            margin-top: 6px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* ── Alertas ── */
+        .alert {
+            margin: 0 0 20px;
+            padding: 12px 16px;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 0.875rem;
+        }
+        .alert-error   { background: rgba(180,40,40,0.18); color: #f4a6a6; border: 1px solid rgba(200,60,60,0.30); }
+        .alert-success { background: rgba(40,160,80,0.16); color: #90e6a8; border: 1px solid rgba(50,180,90,0.30); }
+
+        /* ── Labels ── */
+        label {
+            display: block;
+            margin-top: 20px;
+            margin-bottom: 7px;
+            font-size: 0.80rem;
+            font-weight: 600;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: var(--gold-mid);
+        }
+
+        /* ── Inputs y selects ── */
+        input[type="text"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 13px 16px;
+            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(197,160,70,0.22);
+            border-radius: 14px;
+            outline: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            color: var(--text-main);
+            transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+        }
+        select {
+            appearance: none;
+            -webkit-appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23c9a84c' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            background-size: 12px;
+        }
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        input::placeholder, textarea::placeholder { color: rgba(168,155,126,0.5); }
+        input:focus, textarea:focus, select:focus {
+            background-color: rgba(197,160,70,0.06);
+            border-color: var(--gold-mid);
+            box-shadow: 0 0 0 4px rgba(197,160,70,0.14), 0 0 20px rgba(197,160,70,0.10);
+        }
+        select option {
+            background: #1a1a24;
+            color: var(--text-main);
+        }
+
+        /* ── Botones ── */
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        .btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px 20px;
+            border: none;
+            border-radius: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 0.4px;
+            text-decoration: none;
+            cursor: pointer;
+            overflow: hidden;
+            transition:
+                transform  0.22s cubic-bezier(.34,1.56,.64,1),
+                box-shadow 0.22s ease,
+                filter     0.22s ease;
+        }
+        .btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.18) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.45s ease;
+        }
+        .btn:hover::after { transform: translateX(100%); }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #b8852a 0%, #e0b84a 40%, #c9a84c 70%, #9b6f1e 100%);
+            color: #1a1000;
+            box-shadow: 0 4px 18px rgba(197,160,70,0.40), inset 0 1px 0 rgba(255,255,255,0.25);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 8px 30px rgba(197,160,70,0.55), 0 0 50px rgba(197,160,70,0.20), inset 0 1px 0 rgba(255,255,255,0.30);
+            filter: brightness(1.08);
+        }
+        .btn-primary:active { transform: translateY(0) scale(0.98); }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold-light);
+            border: 1px solid rgba(197,160,70,0.45);
+        }
+        .btn-secondary:hover {
+            background: rgba(197,160,70,0.10);
+            border-color: var(--gold-mid);
+            transform: translateY(-3px) scale(1.015);
+            box-shadow: 0 6px 24px rgba(197,160,70,0.22);
+        }
+
+        /* ── Spinner ── */
+        .btn-primary .spinner { display: none; }
+        .btn-primary.loading .btn-text { display: none; }
+        .btn-primary.loading .spinner {
+            display: inline-block;
+            width: 18px; height: 18px;
+            border: 3px solid rgba(26,16,0,0.3);
+            border-top-color: #1a1000;
+            border-radius: 50%;
+            animation: spin 0.7s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* ── Responsive ── */
+        @media (max-width: 480px) {
+            .card { padding: 30px 20px; }
+            h1 { font-size: 1.5rem; }
+            .btn { font-size: 14px; padding: 12px 16px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+
+    <div class="card-header">
+        <span class="icon">✦</span>
+        <h1 th:text="${param.id != null} ? 'Editar Vacante' : 'Publicar Vacante'">Publicar Vacante</h1>
+        <p class="subtitle">Completa los detalles de tu oferta de empleo para atraer a los mejores candidatos</p>
+    </div>
+
+    <!-- Mensajes de resultado -->
+    <div th:if="${mensaje}" class="alert alert-success" th:text="${mensaje}"></div>
+    <div th:if="${error}" class="alert alert-error" th:text="${error}"></div>
+
+    <form id="vacante-form" th:action="@{/vacantes/guardar}" method="post">
+        <!-- ID de vacante para actualizar -->
+        <input type="hidden" id="vacante-id" name="id" th:value="${param.id}">
+
+        <!-- Selector de Empresa -->
+        <label for="empresaId">Empresa emisora</label>
+        <select id="empresaId" name="empresaId" required>
+            <option value="">Selecciona la empresa correspondiente</option>
+            <option th:each="emp : ${empresas}"
+                    th:value="${emp.id}"
+                    th:text="${emp.nombreEmpresa}"
+                    th:selected="${vacante != null && vacante.empresaId == emp.id}"></option>
+        </select>
+
+        <!-- Título -->
+        <label for="titulo">Título de la oferta</label>
+        <input type="text" id="titulo" name="titulo" th:value="${vacante != null ? vacante.titulo : ''}" placeholder="Ej. Senior Frontend Developer (React)" required>
+
+        <!-- Ubicación -->
+        <label for="ubicacion">Ubicación</label>
+        <input type="text" id="ubicacion" name="ubicacion" th:value="${vacante != null ? vacante.ubicacion : ''}" placeholder="Ej. Medellín, Colombia o Remoto" required>
+
+        <!-- Rango Salarial -->
+        <label for="salario">Salario / Rango Salarial</label>
+        <input type="text" id="salario" name="salario" th:value="${vacante != null ? vacante.salario : ''}" placeholder="Ej. $4,000 - $5,500 USD / Mes" required>
+
+        <!-- Tipo de Contrato -->
+        <label for="tipoContrato">Tipo de contrato</label>
+        <select id="tipoContrato" name="tipoContrato" required>
+            <option value="">Selecciona una opción</option>
+            <option value="remoto" th:selected="${vacante != null && vacante.tipoContrato == 'remoto'}">Remoto 100%</option>
+            <option value="presencial" th:selected="${vacante != null && vacante.tipoContrato == 'presencial'}">Presencial</option>
+            <option value="hibrido" th:selected="${vacante != null && vacante.tipoContrato == 'hibrido'}">Híbrido</option>
+        </select>
+
+        <!-- Estado -->
+        <label for="estado">Estado de la oferta</label>
+        <select id="estado" name="estado" required>
+            <option value="abierta" th:selected="${vacante == null || vacante.estado == 'abierta'}">Abierta (Visible)</option>
+            <option value="cerrada" th:selected="${vacante != null && vacante.estado == 'cerrada'}">Cerrada (Oculta)</option>
+        </select>
+
+        <!-- Descripción -->
+        <label for="descripcion">Descripción de la vacante</label>
+        <textarea id="descripcion" name="descripcion" placeholder="Detalla los requisitos de la vacante, perfil, tecnologías, beneficios, etc." required th:text="${vacante != null ? vacante.descripcion : ''}"></textarea>
+
+        <!-- Botones -->
+        <div class="btn-group">
+            <button id="btn-guardar" type="submit" class="btn btn-primary">
+                <span class="btn-text">✦ &nbsp;Publicar vacante</span>
+                <span class="spinner"></span>
+            </button>
+            <a class="btn btn-secondary" th:href="@{/panel}">
+                ← &nbsp;Volver al panel
+            </a>
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+    // Cargar dinámicamente si estamos editando
+    const vacanteId = document.getElementById('vacante-id').value;
+    if (vacanteId && vacanteId > 0) {
+        document.querySelector('h1').innerText = 'Editar Vacante';
+        document.querySelector('.btn-text').innerHTML = '✦ &nbsp;Actualizar vacante';
+        
+        // Cargar los datos mediante API JSON para rellenar
+        fetch(`/vacantes/consultar/${vacanteId}`)
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('empresaId').value = data.empresaId;
+                document.getElementById('titulo').value = data.titulo;
+                document.getElementById('ubicacion').value = data.ubicacion;
+                document.getElementById('salario').value = data.salario;
+                document.getElementById('tipoContrato').value = data.tipoContrato;
+                document.getElementById('estado').value = data.estado;
+                document.getElementById('descripcion').value = data.descripcion;
+            })
+            .catch(err => console.error("Error al precargar vacante:", err));
+    }
+
+    // Spinner al enviar
+    document.getElementById('vacante-form').addEventListener('submit', function() {
+        document.getElementById('btn-guardar').classList.add('loading');
+    });
+</script>
+
+</body>
+</html>

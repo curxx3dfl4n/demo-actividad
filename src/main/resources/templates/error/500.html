@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error interno – WorkInX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Outfit', sans-serif;
+            min-height: 100vh;
+            background: #0d0d12;
+            background-image:
+                radial-gradient(ellipse 80% 60% at 20% 10%, rgba(155,111,30,0.18) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 90%, rgba(197,160,70,0.14) 0%, transparent 55%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .card {
+            background: rgba(18,18,28,0.88);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(197,160,70,0.28);
+            border-radius: 28px;
+            padding: 50px 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+            position: relative;
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 10%; right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #c9a84c 30%, #f5d78e 50%, #c9a84c 70%, transparent);
+            border-radius: 2px;
+        }
+        .icon {
+            font-size: 72px;
+            display: block;
+            margin-bottom: 12px;
+            filter: drop-shadow(0 0 20px rgba(200,60,60,0.5));
+            animation: pulseRed 2.5s ease-in-out infinite;
+        }
+        @keyframes pulseRed {
+            0%,100% { filter: drop-shadow(0 0 8px rgba(200,60,60,0.6)); }
+            50%      { filter: drop-shadow(0 0 25px rgba(255,100,100,0.9)); }
+        }
+        h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f5d78e, #c9a84c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: 1.1rem;
+            color: #a89b7e;
+            font-weight: 300;
+            margin-bottom: 6px;
+        }
+        .descripcion {
+            color: #a89b7e;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            margin: 16px 0 28px;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 16px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            background: linear-gradient(135deg, #b8852a, #e0b84a, #c9a84c, #9b6f1e);
+            color: #1a1000;
+            box-shadow: 0 4px 18px rgba(197,160,70,0.4);
+        }
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(197,160,70,0.55);
+            filter: brightness(1.08);
+        }
+        .btn-secondary {
+            background: transparent;
+            color: #f5d78e;
+            border: 1px solid rgba(197,160,70,0.45);
+            margin-left: 12px;
+        }
+        .btn-secondary:hover {
+            background: rgba(197,160,70,0.10);
+            border-color: #c9a84c;
+            transform: translateY(-3px);
+        }
+        .btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .btn-danger {
+            background: linear-gradient(135deg, rgba(160,40,40,0.9), rgba(200,60,60,0.8));
+            color: #ffd5d5;
+            border: 1px solid rgba(200,80,80,0.35);
+        }
+        .btn-danger:hover {
+            filter: brightness(1.1);
+            transform: translateY(-3px);
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <span class="icon">⚠️</span>
+    <h1>500</h1>
+    <p class="subtitle">Error interno del servidor</p>
+    <p class="descripcion">
+        Algo salió mal en nuestros servidores. Estamos trabajando para resolverlo.
+        Por favor, inténtalo de nuevo más tarde.
+    </p>
+    <div class="btn-group">
+        <a class="btn" th:href="@{/panel}">🏠 Ir al panel</a>
+        <a class="btn btn-secondary" th:href="@{/login}">← Iniciar sesión</a>
+    </div>
+</div>
+</body>
+</html>
