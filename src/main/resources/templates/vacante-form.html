@@ -13,24 +13,26 @@
 
         /* ── Variables ── */
         :root {
-            --purple-light:  #c084fc;
-            --purple-mid:    #8b5cf6;
-            --purple-deep:   #6d28d9;
-            --dark-bg:       #0a0a0f;
-            --card-bg:       rgba(15, 15, 25, 0.88);
-            --text-main:     #f3e8ff;
-            --text-muted:    #a78bfa;
-            --border-purple: rgba(139, 92, 246, 0.25);
+            --purple-light:  #f3e8ff;
+            --purple-mid:    #c084fc;
+            --purple-deep:   #9333ea;
+            --pink-light:    #fce7f3;
+            --pink-mid:      #fbcfe8;
+            --pink-deep:     #ec4899;
+            --text-main:     #4c1d95;
+            --text-muted:    #701a75;
+            --border-purple: rgba(192, 132, 252, 0.4);
+            --card-bg:       rgba(255, 255, 255, 0.85);
         }
 
-        /* ── Fondo VIP ── */
+        /* ── Fondo VIP Cute ── */
         body {
             min-height: 100vh;
             font-family: 'Outfit', sans-serif;
-            background: var(--dark-bg);
+            background: #faf5ff;
             background-image:
-                radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(139, 92, 246, 0.15) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 50% at 80% 90%,  rgba(192, 132, 252, 0.12) 0%, transparent 55%);
+                radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(251, 207, 232, 0.5) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 90%,  rgba(216, 180, 254, 0.5) 0%, transparent 55%);
             display: flex;
             justify-content: center;
             align-items: flex-start;
@@ -49,13 +51,13 @@
         body::before {
             width: 400px; height: 400px;
             top: -80px; right: -80px;
-            background: radial-gradient(circle, rgba(139, 92, 246, 0.18) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(251, 207, 232, 0.22) 0%, transparent 70%);
             animation: floatOrb 11s ease-in-out infinite alternate;
         }
         body::after {
             width: 300px; height: 300px;
             bottom: -60px; left: -60px;
-            background: radial-gradient(circle, rgba(109, 40, 217, 0.16) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(216, 180, 254, 0.20) 0%, transparent 70%);
             animation: floatOrb 14s ease-in-out infinite alternate-reverse;
         }
         @keyframes floatOrb {
@@ -72,24 +74,23 @@
             background: var(--card-bg);
             backdrop-filter: blur(20px) saturate(1.4);
             -webkit-backdrop-filter: blur(20px) saturate(1.4);
-            border: 1px solid var(--border-purple);
+            border: 2px solid var(--border-purple);
             border-radius: 28px;
             padding: 42px 38px 40px;
             box-shadow:
-                0 0 0 1px rgba(139,92,246,0.10),
-                0 8px 40px rgba(0,0,0,0.60),
-                0 0 80px rgba(139,92,246,0.04);
+                0 16px 32px rgba(168, 85, 247, 0.06),
+                0 4px 12px rgba(168, 85, 247, 0.03);
         }
 
         .card::before {
             content: '';
             position: absolute;
             top: 0; left: 10%; right: 10%;
-            height: 2px;
+            height: 4px;
             background: linear-gradient(90deg,
                 transparent 0%, var(--purple-mid) 30%,
-                var(--purple-light) 50%, var(--purple-mid) 70%, transparent 100%);
-            border-radius: 2px 2px 0 0;
+                var(--pink-mid) 50%, var(--purple-mid) 70%, transparent 100%);
+            border-radius: 0 0 4px 4px;
         }
 
         /* ── Encabezado ── */
@@ -101,17 +102,17 @@
             font-size: 36px;
             display: block;
             margin-bottom: 12px;
-            filter: drop-shadow(0 0 12px rgba(139,92,246,0.5));
+            filter: drop-shadow(0 0 12px rgba(168,85,247,0.3));
             animation: pulsePurple 3s ease-in-out infinite;
         }
         @keyframes pulsePurple {
-            0%,100% { filter: drop-shadow(0 0 8px rgba(139,92,246,0.4)); }
-            50%      { filter: drop-shadow(0 0 22px rgba(192,132,252,0.7)); }
+            0%,100% { filter: drop-shadow(0 0 8px rgba(168,85,247,0.2)); }
+            50%      { filter: drop-shadow(0 0 22px rgba(251,207,232,0.5)); }
         }
         h1 {
             font-size: 1.85rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--purple-light) 0%, var(--purple-mid) 50%, var(--purple-light) 100%);
+            background: linear-gradient(135deg, var(--purple-deep) 0%, var(--pink-deep) 50%, var(--purple-deep) 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -120,19 +121,20 @@
             margin-top: 6px;
             font-size: 0.9rem;
             color: var(--text-muted);
-            font-weight: 300;
+            font-weight: 400;
         }
 
         /* ── Alertas ── */
         .alert {
             margin: 0 0 20px;
             padding: 12px 16px;
-            border-radius: 14px;
+            border-radius: 18px;
             font-weight: 600;
             font-size: 0.875rem;
+            text-align: center;
         }
-        .alert-error   { background: rgba(180,40,40,0.18); color: #f4a6a6; border: 1px solid rgba(200,60,60,0.30); }
-        .alert-success { background: rgba(40,160,80,0.16); color: #90e6a8; border: 1px solid rgba(50,180,90,0.30); }
+        .alert-error   { background: #ffe4e6; color: #b91c1c; border: 1px solid #fecdd3; }
+        .alert-success { background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; }
 
         /* ── Labels ── */
         label {
@@ -140,10 +142,10 @@
             margin-top: 20px;
             margin-bottom: 7px;
             font-size: 0.80rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.8px;
             text-transform: uppercase;
-            color: var(--purple-light);
+            color: var(--pink-deep);
         }
 
         /* ── Inputs y selects ── */
@@ -151,20 +153,20 @@
         textarea,
         select {
             width: 100%;
-            padding: 13px 16px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(139,92,246,0.2);
-            border-radius: 14px;
+            padding: 14px 18px;
+            background: rgba(255,255,255,0.7);
+            border: 2px solid rgba(216,180,254,0.3);
+            border-radius: 18px;
             outline: none;
             font-family: 'Outfit', sans-serif;
             font-size: 15px;
             color: var(--text-main);
-            transition: border-color 0.25s, box-shadow 0.25s, background 0.25s;
+            transition: all 0.25s ease;
         }
         select {
             appearance: none;
             -webkit-appearance: none;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b5cf6' stroke-width='2' fill='none'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23ec4899' stroke-width='2' fill='none'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 16px center;
             background-size: 12px;
@@ -173,14 +175,14 @@
             resize: vertical;
             min-height: 100px;
         }
-        input::placeholder, textarea::placeholder { color: rgba(167,139,250,0.4); }
+        input::placeholder, textarea::placeholder { color: rgba(167,139,250,0.5); }
         input:focus, textarea:focus, select:focus {
-            background-color: rgba(139,92,246,0.04);
+            background-color: #ffffff;
             border-color: var(--purple-mid);
-            box-shadow: 0 0 0 4px rgba(139,92,246,0.15), 0 0 20px rgba(139,92,246,0.08);
+            box-shadow: 0 0 0 4px rgba(192,132,252,0.2), 0 0 20px rgba(192,132,252,0.08);
         }
         select option {
-            background: #151522;
+            background: #ffffff;
             color: var(--text-main);
         }
 
@@ -201,51 +203,47 @@
             width: 100%;
             padding: 14px 20px;
             border: none;
-            border-radius: 16px;
+            border-radius: 20px;
             font-family: 'Outfit', sans-serif;
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.4px;
             text-decoration: none;
             cursor: pointer;
             overflow: hidden;
-            transition:
-                transform  0.22s cubic-bezier(.34,1.56,.64,1),
-                box-shadow 0.22s ease,
-                filter     0.22s ease;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .btn::after {
             content: '';
             position: absolute;
             inset: 0;
-            background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.15) 50%, transparent 70%);
+            background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,0.2) 50%, transparent 70%);
             transform: translateX(-100%);
             transition: transform 0.45s ease;
         }
         .btn:hover::after { transform: translateX(100%); }
 
         .btn-primary {
-            background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 40%, #c084fc 70%, #5b21b6 100%);
+            background: linear-gradient(135deg, #a855f7 0%, #c084fc 40%, #fbcfe8 70%, #ec4899 100%);
             color: #ffffff;
-            box-shadow: 0 4px 18px rgba(139,92,246,0.35), inset 0 1px 0 rgba(255,255,255,0.15);
+            box-shadow: 0 8px 16px rgba(236,72,153,0.2), inset 0 1px 0 rgba(255,255,255,0.2);
         }
         .btn-primary:hover {
             transform: translateY(-3px) scale(1.015);
-            box-shadow: 0 8px 30px rgba(139,92,246,0.5), 0 0 50px rgba(139,92,246,0.15), inset 0 1px 0 rgba(255,255,255,0.20);
-            filter: brightness(1.08);
+            box-shadow: 0 12px 24px rgba(236,72,153,0.3), 0 0 50px rgba(236,72,153,0.15);
         }
         .btn-primary:active { transform: translateY(0) scale(0.98); }
 
         .btn-secondary {
-            background: transparent;
-            color: var(--purple-light);
-            border: 1px solid rgba(139,92,246,0.4);
+            background: #ffffff;
+            color: var(--purple-deep);
+            border: 2px solid rgba(168,85,247,0.3);
         }
         .btn-secondary:hover {
-            background: rgba(139,92,246,0.08);
+            background: #faf5ff;
             border-color: var(--purple-mid);
             transform: translateY(-3px) scale(1.015);
-            box-shadow: 0 6px 24px rgba(139,92,246,0.18);
+            box-shadow: 0 6px 24px rgba(168,85,247,0.08);
         }
 
         /* ── Spinner ── */
@@ -274,9 +272,9 @@
 <div class="card">
 
     <div class="card-header">
-        <span class="icon">✦</span>
-        <h1 th:text="${param.id != null} ? 'Editar Vacante' : 'Publicar Vacante'">Publicar Vacante</h1>
-        <p class="subtitle">Completa los detalles de tu oferta de empleo para atraer a los mejores candidatos</p>
+        <span class="icon">✨</span>
+        <h1 th:text="${param.id != null} ? 'Editar Vacante 🌸' : 'Publicar Vacante 🌸'">Publicar Vacante 🌸</h1>
+        <p class="subtitle">¡Completa los detalles de tu linda oferta de empleo! 🍡</p>
     </div>
 
     <!-- Mensajes de resultado -->
@@ -288,7 +286,7 @@
         <input type="hidden" id="vacante-id" name="id" th:value="${param.id}">
 
         <!-- Selector de Empresa -->
-        <label for="empresaId">Empresa emisora</label>
+        <label for="empresaId">Empresa emisora 🏢</label>
         <select id="empresaId" name="empresaId" required>
             <option value="">Selecciona la empresa correspondiente</option>
             <option th:each="emp : ${empresas}"
@@ -298,19 +296,19 @@
         </select>
 
         <!-- Título -->
-        <label for="titulo">Título de la oferta</label>
+        <label for="titulo">Título de la oferta 🍡</label>
         <input type="text" id="titulo" name="titulo" th:value="${vacante != null ? vacante.titulo : ''}" placeholder="Ej. Senior Frontend Developer (React)" required>
 
         <!-- Ubicación -->
-        <label for="ubicacion">Ubicación</label>
+        <label for="ubicacion">Ubicación 📍</label>
         <input type="text" id="ubicacion" name="ubicacion" th:value="${vacante != null ? vacante.ubicacion : ''}" placeholder="Ej. Medellín, Colombia o Remoto" required>
 
         <!-- Rango Salarial -->
-        <label for="salario">Salario / Rango Salarial</label>
+        <label for="salario">Salario / Rango Salarial 💰</label>
         <input type="text" id="salario" name="salario" th:value="${vacante != null ? vacante.salario : ''}" placeholder="Ej. $4,000 - $5,500 USD / Mes" required>
 
         <!-- Tipo de Contrato -->
-        <label for="tipoContrato">Tipo de contrato</label>
+        <label for="tipoContrato">Tipo de contrato 💼</label>
         <select id="tipoContrato" name="tipoContrato" required>
             <option value="">Selecciona una opción</option>
             <option value="remoto" th:selected="${vacante != null && vacante.tipoContrato == 'remoto'}">Remoto 100%</option>
@@ -319,24 +317,24 @@
         </select>
 
         <!-- Estado -->
-        <label for="estado">Estado de la oferta</label>
+        <label for="estado">Estado de la oferta 🎀</label>
         <select id="estado" name="estado" required>
             <option value="abierta" th:selected="${vacante == null || vacante.estado == 'abierta'}">Abierta (Visible)</option>
             <option value="cerrada" th:selected="${vacante != null && vacante.estado == 'cerrada'}">Cerrada (Oculta)</option>
         </select>
 
         <!-- Descripción -->
-        <label for="descripcion">Descripción de la vacante</label>
+        <label for="descripcion">Descripción de la vacante 📝</label>
         <textarea id="descripcion" name="descripcion" placeholder="Detalla los requisitos de la vacante, perfil, tecnologías, beneficios, etc." required th:text="${vacante != null ? vacante.descripcion : ''}"></textarea>
 
         <!-- Botones -->
         <div class="btn-group">
             <button id="btn-guardar" type="submit" class="btn btn-primary">
-                <span class="btn-text">✦ &nbsp;Publicar vacante</span>
+                <span class="btn-text">✦ Publicar vacante ✨</span>
                 <span class="spinner"></span>
             </button>
             <a class="btn btn-secondary" th:href="@{/panel}">
-                ← &nbsp;Volver al panel
+                ← Volver al panel 🍭
             </a>
         </div>
 
@@ -348,8 +346,8 @@
     // Cargar dinámicamente si estamos editando
     const vacanteId = document.getElementById('vacante-id').value;
     if (vacanteId && vacanteId > 0) {
-        document.querySelector('h1').innerText = 'Editar Vacante';
-        document.querySelector('.btn-text').innerHTML = '✦ &nbsp;Actualizar vacante';
+        document.querySelector('h1').innerText = 'Editar Vacante 🌸';
+        document.querySelector('.btn-text').innerHTML = '✦ Actualizar vacante ✨';
         
         // Cargar los datos mediante API JSON para rellenar
         fetch(`/vacantes/consultar/${vacanteId}`)

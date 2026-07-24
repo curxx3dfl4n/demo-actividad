@@ -10,8 +10,10 @@
         * { margin:0; padding:0; box-sizing:border-box; }
         body {
             font-family: 'Outfit', sans-serif;
-            background: #0a0a0f;
-            background-image: radial-gradient(circle at top right, rgba(139, 92, 246, 0.15), transparent 45%);
+            background: #faf5ff;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(251, 207, 232, 0.6) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(233, 213, 255, 0.6) 0%, transparent 40%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -19,73 +21,83 @@
             padding: 20px;
         }
         .card {
-            background: rgba(15,15,25,0.88);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(20px);
-            border: 1px solid rgba(139, 92, 246, 0.25);
-            border-radius: 28px;
+            border: 2px solid rgba(216, 180, 254, 0.5);
+            border-radius: 32px;
             padding: 40px 36px;
             max-width: 440px;
             width: 100%;
-            box-shadow: 0 8px 40px rgba(0,0,0,0.6), 0 0 40px rgba(139, 92, 246, 0.05);
+            box-shadow: 
+                0 16px 32px rgba(168, 85, 247, 0.08), 
+                0 4px 12px rgba(168, 85, 247, 0.04);
             position: relative;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
         }
         .card::before {
             content: '';
             position: absolute;
-            top: 0; left: 10%; right: 10%;
-            height: 2px;
-            background: linear-gradient(90deg, transparent, #8b5cf6 30%, #c084fc 50%, #8b5cf6 70%, transparent);
-            border-radius: 2px;
+            top: 0; left: 15%; right: 15%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, #c084fc 30%, #fbcfe8 50%, #c084fc 70%, transparent);
+            border-radius: 0 0 4px 4px;
         }
         h1 {
-            font-size: 1.8rem;
+            font-size: 1.9rem;
             font-weight: 700;
-            background: linear-gradient(135deg, #c084fc, #8b5cf6);
+            background: linear-gradient(135deg, #c084fc, #db2777);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            margin-bottom: 4px;
+            margin-bottom: 6px;
+            text-align: center;
         }
         .subtitle {
-            color: #a78bfa;
-            font-weight: 300;
+            color: #701a75;
+            font-weight: 400;
             margin-bottom: 24px;
+            text-align: center;
+            font-size: 0.95rem;
         }
         .alert-error {
             padding: 12px 16px;
-            border-radius: 14px;
+            border-radius: 18px;
             font-weight: 600;
             font-size: 0.875rem;
             margin-bottom: 18px;
-            background: rgba(180,40,40,0.18);
-            color: #f4a6a6;
-            border: 1px solid rgba(200,60,60,0.30);
+            background: #ffe4e6;
+            color: #b91c1c;
+            border: 1px solid #fecdd3;
+            text-align: center;
         }
         label {
             display: block;
             margin-top: 18px;
             margin-bottom: 6px;
             font-size: 0.80rem;
-            font-weight: 600;
+            font-weight: 700;
             letter-spacing: 0.8px;
             text-transform: uppercase;
-            color: #a78bfa;
+            color: #a21caf;
         }
         input {
             width: 100%;
-            padding: 13px 16px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(139, 92, 246, 0.2);
-            border-radius: 14px;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.7);
+            border: 2px solid rgba(216, 180, 254, 0.3);
+            border-radius: 18px;
             outline: none;
             font-family: 'Outfit', sans-serif;
             font-size: 15px;
-            color: #f3e8ff;
-            transition: border-color 0.25s, box-shadow 0.25s;
+            color: #4c1d95;
+            transition: all 0.25s ease;
         }
         input:focus {
-            background: rgba(139, 92, 246, 0.05);
-            border-color: #8b5cf6;
-            box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.15);
+            background: #ffffff;
+            border-color: #c084fc;
+            box-shadow: 0 0 0 4px rgba(192, 132, 252, 0.2);
         }
         .btn-group {
             display: flex;
@@ -101,33 +113,34 @@
             width: 100%;
             padding: 14px 20px;
             border: none;
-            border-radius: 16px;
+            border-radius: 20px;
             font-family: 'Outfit', sans-serif;
             font-size: 15px;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
             cursor: pointer;
-            transition: all 0.22s ease;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .btn-primary {
-            background: linear-gradient(135deg, #6d28d9, #8b5cf6, #a78bfa, #5b21b6);
+            background: linear-gradient(135deg, #a855f7, #ec4899);
             color: #ffffff;
-            box-shadow: 0 4px 18px rgba(139, 92, 246, 0.35);
+            box-shadow: 0 8px 16px rgba(236, 72, 153, 0.25);
         }
         .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 30px rgba(139, 92, 246, 0.5);
-            filter: brightness(1.08);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 12px 24px rgba(236, 72, 153, 0.35);
         }
         .btn-secondary {
-            background: transparent;
-            color: #c084fc;
-            border: 1px solid rgba(139, 92, 246, 0.4);
+            background: #ffffff;
+            color: #a855f7;
+            border: 2px solid rgba(168, 85, 247, 0.3);
+            box-shadow: 0 4px 6px rgba(168, 85, 247, 0.04);
         }
         .btn-secondary:hover {
-            background: rgba(139, 92, 246, 0.1);
-            border-color: #8b5cf6;
-            transform: translateY(-3px);
+            background: #fbf7ff;
+            border-color: #a855f7;
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 8px 12px rgba(168, 85, 247, 0.08);
         }
         .btn-secondary:active, .btn-primary:active {
             transform: translateY(0) scale(0.98);
@@ -137,7 +150,7 @@
             align-items: center;
             gap: 10px;
             margin: 24px 0 16px;
-            color: rgba(139, 92, 246, 0.3);
+            color: rgba(168, 85, 247, 0.4);
             font-size: 12px;
             letter-spacing: 1px;
             text-transform: uppercase;
@@ -145,47 +158,37 @@
         .divider::before, .divider::after {
             content: '';
             flex: 1;
-            height: 1px;
-            background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.2), transparent);
-        }
-        .link-gold {
-            color: #c084fc;
-            text-decoration: none;
-            font-weight: 600;
-            transition: color 0.2s;
-        }
-        .link-gold:hover {
-            color: #8b5cf6;
-            text-decoration: underline;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, rgba(168, 85, 247, 0.15), transparent);
         }
     </style>
 </head>
 <body>
 <div class="card">
-    <h1>Crear cuenta como empresa</h1>
-    <p class="subtitle">Regístrate y luego completa los datos de tu empresa</p>
+    <h1>Nueva Cuenta 🌸</h1>
+    <p class="subtitle">¡Únete a WorkInX y gestiona tus ofertas! 🎀</p>
 
     <div th:if="${error}" class="alert-error" th:text="${error}"></div>
 
     <form th:action="@{/registro}" method="post">
-        <label for="nombre">Nombre completo</label>
+        <label for="nombre">Nombre completo 🧸</label>
         <input type="text" id="nombre" name="nombre" th:value="${nombre}" placeholder="Tu nombre completo" required>
 
-        <label for="correo">Correo electrónico</label>
+        <label for="correo">Correo electrónico ✉️</label>
         <input type="email" id="correo" name="correo" th:value="${correo}" placeholder="empresa@ejemplo.com" required>
 
-        <label for="password">Contraseña</label>
+        <label for="password">Contraseña 🔑</label>
         <input type="password" id="password" name="password" placeholder="Mínimo 4 caracteres" required>
 
         <div class="btn-group">
-            <button type="submit" class="btn btn-primary">✦ Registrarme</button>
+            <button type="submit" class="btn btn-primary">✦ Registrarme ✨</button>
         </div>
     </form>
 
     <div class="divider">o</div>
 
     <div class="btn-group" style="margin-top:0;">
-        <a class="btn btn-secondary" th:href="@{/login}">← Ya tengo cuenta</a>
+        <a class="btn btn-secondary" th:href="@{/login}">← Ya tengo cuenta 🍭</a>
     </div>
 </div>
 </body>

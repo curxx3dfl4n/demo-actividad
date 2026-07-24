@@ -13,24 +13,26 @@
 
         /* ── Variables ── */
         :root {
-            --purple-light:  #c084fc;
-            --purple-mid:    #8b5cf6;
-            --purple-deep:   #6d28d9;
-            --dark-bg:       #0a0a0f;
-            --card-bg:       rgba(15, 15, 25, 0.88);
-            --text-main:     #f3e8ff;
-            --text-muted:    #a78bfa;
-            --border-purple: rgba(139, 92, 246, 0.25);
+            --purple-light:  #f3e8ff;
+            --purple-mid:    #c084fc;
+            --purple-deep:   #9333ea;
+            --pink-light:    #fce7f3;
+            --pink-mid:      #fbcfe8;
+            --pink-deep:     #ec4899;
+            --text-main:     #4c1d95;
+            --text-muted:    #701a75;
+            --border-purple: rgba(192, 132, 252, 0.4);
+            --card-bg:       rgba(255, 255, 255, 0.85);
         }
 
-        /* ── Fondo VIP ── */
+        /* ── Fondo VIP Cute ── */
         body {
             min-height: 100vh;
             font-family: 'Outfit', sans-serif;
-            background: var(--dark-bg);
+            background: #faf5ff;
             background-image:
-                radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(139, 92, 246, 0.15) 0%, transparent 60%),
-                radial-gradient(ellipse 60% 50% at 80% 90%,  rgba(192, 132, 252, 0.12) 0%, transparent 55%);
+                radial-gradient(ellipse 80% 60% at 20% 10%,  rgba(251, 207, 232, 0.5) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 50% at 80% 90%,  rgba(216, 180, 254, 0.5) 0%, transparent 55%);
             display: flex;
             justify-content: center;
             align-items: flex-start;
@@ -60,24 +62,28 @@
             background: var(--card-bg);
             backdrop-filter: blur(20px) saturate(1.4);
             -webkit-backdrop-filter: blur(20px) saturate(1.4);
-            border: 1px solid var(--border-purple);
-            border-radius: 24px;
+            border: 2px solid var(--border-purple);
+            border-radius: 28px;
             padding: 32px 28px;
             box-shadow:
-                0 8px 32px rgba(0,0,0,0.5),
-                0 0 40px rgba(139,92,246,0.04);
+                0 16px 32px rgba(168, 85, 247, 0.06),
+                0 4px 12px rgba(168, 85, 247, 0.03);
             position: relative;
+            transition: transform 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-2px);
         }
 
         .card::before {
             content: '';
             position: absolute;
             top: 0; left: 10%; right: 10%;
-            height: 2px;
+            height: 4px;
             background: linear-gradient(90deg,
                 transparent 0%, var(--purple-mid) 30%,
-                var(--purple-light) 50%, var(--purple-mid) 70%, transparent 100%);
-            border-radius: 2px 2px 0 0;
+                var(--pink-mid) 50%, var(--purple-mid) 70%, transparent 100%);
+            border-radius: 0 0 4px 4px;
         }
 
         /* ── Perfil Sidebar ── */
@@ -86,27 +92,28 @@
             margin-bottom: 24px;
         }
         .profile-avatar {
-            width: 72px; height: 72px;
+            width: 80px; height: 80px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--purple-light), var(--purple-deep));
+            background: linear-gradient(135deg, var(--purple-light), var(--pink-mid));
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 32px;
+            font-size: 36px;
             margin-bottom: 12px;
-            border: 2px solid var(--purple-mid);
-            box-shadow: 0 0 20px rgba(139,92,246,0.25);
+            border: 3px solid var(--purple-mid);
+            box-shadow: 0 8px 16px rgba(168,85,247,0.15);
         }
         h2 {
             font-size: 1.4rem;
             font-weight: 700;
-            background: linear-gradient(135deg, var(--purple-light), var(--purple-mid));
+            background: linear-gradient(135deg, var(--purple-deep), var(--pink-deep));
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         .profile-role {
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--text-muted);
+            font-weight: 600;
             text-transform: uppercase;
             letter-spacing: 1px;
             margin-top: 4px;
@@ -114,7 +121,7 @@
 
         .info-group {
             margin-top: 24px;
-            border-top: 1px solid rgba(139,92,246,0.15);
+            border-top: 2px dashed rgba(192,132,252,0.25);
             padding-top: 18px;
         }
         .info-item {
@@ -122,15 +129,16 @@
         }
         .info-item strong {
             display: block;
-            font-size: 0.70rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
-            color: var(--purple-light);
+            color: var(--pink-deep);
             letter-spacing: 0.5px;
             margin-bottom: 2px;
         }
         .info-item span {
             font-size: 0.95rem;
             word-break: break-all;
+            color: #581c87;
         }
 
         /* ── Botones ── */
@@ -147,44 +155,43 @@
             justify-content: center;
             gap: 8px;
             width: 100%;
-            padding: 12px 18px;
+            padding: 13px 18px;
             border: none;
-            border-radius: 14px;
+            border-radius: 20px;
             font-family: 'Outfit', sans-serif;
             font-size: 0.92rem;
-            font-weight: 600;
+            font-weight: 700;
             text-decoration: none;
             cursor: pointer;
-            transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .btn-primary {
-            background: linear-gradient(135deg, #6d28d9 0%, #8b5cf6 40%, #c084fc 70%, #5b21b6 100%);
+            background: linear-gradient(135deg, #a855f7 0%, #c084fc 40%, #fbcfe8 70%, #ec4899 100%);
             color: #ffffff;
-            box-shadow: 0 4px 14px rgba(139,92,246,0.3);
+            box-shadow: 0 8px 16px rgba(236,72,153,0.2);
         }
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(139,92,246,0.45);
-            filter: brightness(1.05);
+            box-shadow: 0 12px 20px rgba(236,72,153,0.3);
         }
         .btn-secondary {
-            background: transparent;
-            color: var(--purple-light);
-            border: 1px solid rgba(139,92,246,0.4);
+            background: #ffffff;
+            color: var(--purple-deep);
+            border: 2px solid rgba(168,85,247,0.3);
         }
         .btn-secondary:hover {
-            background: rgba(139,92,246,0.08);
+            background: #faf5ff;
             border-color: var(--purple-mid);
             transform: translateY(-2px);
         }
         .btn-danger {
-            background: linear-gradient(135deg, rgba(160,40,40,0.85), rgba(200,60,60,0.75));
-            color: #ffd5d5;
-            border: 1px solid rgba(200,80,80,0.25);
+            background: #ffe4e6;
+            color: #b91c1c;
+            border: 2px solid #fecdd3;
         }
         .btn-danger:hover {
             transform: translateY(-2px);
-            filter: brightness(1.1);
+            background: #fecdd3;
         }
 
         /* ── Columna de Contenido ── */
@@ -199,22 +206,22 @@
             justify-content: space-between;
             align-items: center;
             margin-bottom: 18px;
-            border-bottom: 1px solid rgba(139,92,246,0.15);
+            border-bottom: 2px dashed rgba(192,132,252,0.2);
             padding-bottom: 10px;
         }
         .section-header h3 {
             font-size: 1.3rem;
-            font-weight: 600;
-            color: var(--purple-light);
+            font-weight: 700;
+            color: var(--purple-deep);
         }
         .section-header .count-badge {
-            background: rgba(139,92,246,0.15);
-            color: var(--purple-light);
-            border: 1px solid rgba(139,92,246,0.3);
+            background: var(--pink-light);
+            color: var(--pink-deep);
+            border: 1px solid var(--pink-mid);
             font-size: 0.78rem;
             padding: 2px 10px;
             border-radius: 12px;
-            font-weight: 600;
+            font-weight: 700;
         }
 
         /* ── Listas y Tarjetas del Contenido ── */
@@ -227,29 +234,30 @@
         .empty-state {
             text-align: center;
             padding: 40px 20px;
-            background: rgba(255,255,255,0.02);
-            border: 1px dashed rgba(139,92,246,0.15);
-            border-radius: 18px;
+            background: rgba(255,255,255,0.4);
+            border: 2px dashed var(--purple-mid);
+            border-radius: 20px;
             color: var(--text-muted);
             font-style: italic;
         }
 
         /* Tarjeta de Empresa / Vacante */
         .item-card {
-            background: rgba(255, 255, 255, 0.02);
-            border: 1px solid rgba(139, 92, 246, 0.15);
-            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.5);
+            border: 2px solid rgba(192, 132, 252, 0.2);
+            border-radius: 20px;
             padding: 20px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 16px;
-            transition: all 0.25s ease;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
         .item-card:hover {
-            border-color: rgba(139, 92, 246, 0.4);
-            background: rgba(139, 92, 246, 0.03);
-            transform: translateX(4px);
+            border-color: var(--purple-mid);
+            background: #ffffff;
+            transform: translateX(4px) scale(1.01);
+            box-shadow: 0 8px 16px rgba(168,85,247,0.05);
         }
 
         .item-info {
@@ -259,13 +267,13 @@
         }
         .item-title {
             font-size: 1.1rem;
-            font-weight: 600;
-            color: #fff;
+            font-weight: 700;
+            color: var(--text-main);
         }
         .item-subtitle {
             font-size: 0.88rem;
-            color: var(--purple-light);
-            font-weight: 500;
+            color: var(--pink-deep);
+            font-weight: 600;
         }
         .item-meta {
             display: flex;
@@ -289,14 +297,14 @@
             text-transform: uppercase;
         }
         .badge-abierta {
-            background: rgba(40,160,80,0.15);
-            color: #90e6a8;
-            border: 1px solid rgba(50,180,90,0.3);
+            background: #f0fdf4;
+            color: #166534;
+            border: 1px solid #bbf7d0;
         }
         .badge-cerrada {
-            background: rgba(180,40,40,0.15);
-            color: #f4a6a6;
-            border: 1px solid rgba(200,60,60,0.3);
+            background: #ffe4e6;
+            color: #b91c1c;
+            border: 1px solid #fecdd3;
         }
 
         .item-actions {
@@ -305,31 +313,31 @@
             flex-shrink: 0;
         }
         .action-btn {
-            background: transparent;
-            border: 1px solid rgba(139,92,246,0.3);
-            color: var(--purple-light);
-            border-radius: 10px;
+            background: #ffffff;
+            border: 2px solid rgba(168,85,247,0.25);
+            color: var(--purple-deep);
+            border-radius: 12px;
             padding: 8px 12px;
             cursor: pointer;
             font-size: 0.8rem;
-            font-weight: 600;
+            font-weight: 700;
             transition: all 0.2s;
             display: flex;
             align-items: center;
             gap: 4px;
         }
         .action-btn:hover {
-            background: rgba(139,92,246,0.15);
+            background: var(--purple-light);
             border-color: var(--purple-mid);
-            color: #fff;
+            transform: translateY(-1px);
         }
         .action-btn.btn-delete-action {
-            border-color: rgba(200,60,60,0.4);
-            color: #f4a6a6;
+            border-color: #fecdd3;
+            color: #b91c1c;
         }
         .action-btn.btn-delete-action:hover {
-            background: rgba(200,60,60,0.15);
-            color: #fff;
+            background: #ffe4e6;
+            color: #b91c1c;
         }
 
         /* ── Área de Consola JSON para compatibilidad ── */
@@ -341,22 +349,22 @@
             color: var(--text-muted);
             text-align: center;
             cursor: pointer;
-            border-bottom: 1px dotted var(--text-muted);
+            border-bottom: 2px dotted var(--text-muted);
             display: inline-block;
         }
         .console-trigger:hover {
-            color: var(--purple-light);
-            border-bottom-color: var(--purple-light);
+            color: var(--purple-deep);
+            border-bottom-color: var(--purple-deep);
         }
         .result-box {
-            background: rgba(0,0,0,0.4);
-            border: 1px solid rgba(139,92,246,0.15);
-            border-radius: 14px;
+            background: rgba(255,255,255,0.9);
+            border: 2px solid var(--purple-mid);
+            border-radius: 18px;
             padding: 16px;
             margin-top: 10px;
             max-height: 200px;
             overflow: auto;
-            color: #f3e8ff;
+            color: var(--text-main);
             font-family: 'Courier New', monospace;
             font-size: 13px;
             white-space: pre-wrap;
@@ -371,14 +379,14 @@
             position: fixed;
             bottom: 24px;
             right: 24px;
-            background: rgba(15,15,25,0.95);
-            border: 1px solid var(--purple-mid);
+            background: #ffffff;
+            border: 2px solid var(--purple-mid);
             padding: 12px 24px;
-            border-radius: 12px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+            border-radius: 18px;
+            box-shadow: 0 8px 24px rgba(168,85,247,0.15);
             z-index: 100;
-            color: var(--purple-light);
-            font-weight: 600;
+            color: var(--purple-deep);
+            font-weight: 700;
             font-size: 0.9rem;
             transform: translateY(100px);
             opacity: 0;
@@ -397,32 +405,32 @@
     <!-- COLUMNA IZQUIERDA: PERFIL Y ACCIONES -->
     <div class="card">
         <div class="profile-header">
-            <div class="profile-avatar">👤</div>
+            <div class="profile-avatar">🌸</div>
             <h2 th:text="${usuario.nombre}">Administrador</h2>
             <div class="profile-role" th:text="${usuario.rol}">Empresa</div>
         </div>
 
         <div class="info-group">
             <div class="info-item">
-                <strong>ID de Cuenta</strong>
+                <strong>ID de Cuenta 🎀</strong>
                 <span th:text="${usuario.id}">1</span>
             </div>
             <div class="info-item">
-                <strong>Correo electrónico</strong>
+                <strong>Correo electrónico ✉️</strong>
                 <span th:text="${usuario.correo}">admin@gmail.com</span>
             </div>
         </div>
 
         <div class="btn-group">
-            <a class="btn btn-primary" th:href="@{/empresas/formulario}">🏢 &nbsp;Registrar empresa</a>
-            <a class="btn btn-primary" th:href="@{/vacantes/formulario}">✦ &nbsp;Publicar vacante</a>
+            <a class="btn btn-primary" th:href="@{/empresas/formulario}">🏢 &nbsp;Registrar empresa 🍡</a>
+            <a class="btn btn-primary" th:href="@{/vacantes/formulario}">✦ &nbsp;Publicar vacante ✨</a>
             <a class="btn btn-danger" th:href="@{/logout}">✕ &nbsp;Cerrar sesión</a>
         </div>
 
         <div class="console-section" style="margin-top: 30px; text-align: center;">
-            <span class="console-trigger" onclick="toggleConsole()">Ver consola JSON (Desarrollo)</span>
+            <span class="console-trigger" onclick="toggleConsole()">Ver consola JSON 🧸</span>
             <div id="resultado" class="result-box">
-                <span style="color: #a78bfa; font-style: italic;">Los logs JSON aparecerán aquí</span>
+                <span style="color: var(--text-muted); font-style: italic;">Los logs JSON aparecerán aquí</span>
             </div>
             <div style="margin-top: 10px; display: flex; flex-direction: column; gap: 6px;">
                 <a th:href="@{/empresas/consultarTodos}" style="font-size: 0.75rem; color: var(--text-muted);">JSON: Todas las empresas</a>
@@ -437,7 +445,7 @@
         <!-- SECCIÓN 1: MIS EMPRESAS -->
         <div class="card">
             <div class="section-header">
-                <h3>Mis Empresas</h3>
+                <h3>Mis Empresas 🏢</h3>
                 <span class="count-badge" id="empresas-count">0</span>
             </div>
 
@@ -449,7 +457,7 @@
         <!-- SECCIÓN 2: MIS VACANTES (CRUD) -->
         <div class="card">
             <div class="section-header">
-                <h3>Mis Vacantes publicadas</h3>
+                <h3>Mis Vacantes publicadas ✨</h3>
                 <span class="count-badge" id="vacantes-count">0</span>
             </div>
 
@@ -477,11 +485,13 @@
         const toast = document.getElementById('toast');
         toast.innerText = message;
         if (isError) {
-            toast.style.borderColor = '#c83c3c';
-            toast.style.color = '#f4a6a6';
+            toast.style.borderColor = '#ffe4e6';
+            toast.style.color = '#b91c1c';
+            toast.style.background = '#ffe4e6';
         } else {
-            toast.style.borderColor = '#8b5cf6';
-            toast.style.color = '#c084fc';
+            toast.style.borderColor = '#c084fc';
+            toast.style.color = '#701a75';
+            toast.style.background = '#ffffff';
         }
         toast.classList.add('show');
         setTimeout(() => {
@@ -508,7 +518,7 @@
             countBadge.innerText = data.length;
 
             if (data.length === 0) {
-                listContainer.innerHTML = `<div class="empty-state">No tienes empresas registradas. Comienza registrando una.</div>`;
+                listContainer.innerHTML = `<div class="empty-state">No tienes empresas registradas. Comienza registrando una. 🍡</div>`;
                 return;
             }
 
@@ -516,7 +526,7 @@
                 <div class="item-card" id="empresa-${emp.id}">
                     <div class="item-info">
                         <span class="item-title">${emp.nombreEmpresa}</span>
-                        <span class="item-subtitle">${emp.industria}</span>
+                        <span class="item-subtitle">🍭 ${emp.industria}</span>
                         <div class="item-meta">
                             <span>📍 ${emp.direccion}</span>
                             <span>📞 ${emp.telefonoContacto}</span>
@@ -524,13 +534,13 @@
                         </div>
                     </div>
                     <div class="item-actions">
-                        <button class="action-btn" onclick="editarEmpresa(${emp.id})">Editar</button>
+                        <button class="action-btn" onclick="editarEmpresa(${emp.id})">Editar ✏️</button>
                     </div>
                 </div>
             `).join('');
 
         } catch (error) {
-            listContainer.innerHTML = `<div class="empty-state" style="color: #f4a6a6;">❌ ${error.message}</div>`;
+            listContainer.innerHTML = `<div class="empty-state" style="color: #b91c1c;">❌ ${error.message}</div>`;
         }
     }
 
@@ -547,7 +557,7 @@
             countBadge.innerText = data.length;
 
             if (data.length === 0) {
-                listContainer.innerHTML = `<div class="empty-state">No has publicado vacantes. ¡Publica tu primera oferta!</div>`;
+                listContainer.innerHTML = `<div class="empty-state">No has publicado vacantes. ¡Publica tu primera oferta! 🌸</div>`;
                 return;
             }
 
@@ -571,7 +581,7 @@
             `).join('');
 
         } catch (error) {
-            listContainer.innerHTML = `<div class="empty-state" style="color: #f4a6a6;">❌ ${error.message}</div>`;
+            listContainer.innerHTML = `<div class="empty-state" style="color: #b91c1c;">❌ ${error.message}</div>`;
         }
     }
 
@@ -587,7 +597,7 @@
 
     // ELIMINAR VACANTE (AJAX DELETE)
     async function eliminarVacante(id) {
-        if (!confirm("¿Estás seguro de que deseas eliminar esta vacante? Esta acción no se puede deshacer.")) return;
+        if (!confirm("¿Estás seguro de que deseas eliminar esta vacante? 🧸")) return;
         try {
             const response = await fetch(`/vacantes/eliminar/${id}`, {
                 method: 'DELETE'
@@ -596,7 +606,7 @@
                 const errorMsg = await response.text();
                 throw new Error(errorMsg || "Error al eliminar");
             }
-            showToast("Vacante de empleo eliminada");
+            showToast("Vacante eliminada ✨");
             
             // Animación de salida y actualización de listas
             const card = document.getElementById(`vacante-${id}`);
